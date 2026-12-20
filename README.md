@@ -3,7 +3,7 @@ Cat vs Dog Image Classifier 🐶🐱
 
 An AI image classification project that tells whether an image shows a Dog, a Cat, or Neither. It was built with Google Teachable Machine and runs in the browser with TensorFlow.js.
 
-Live demo: https://YOUR-USERNAME.github.io/cat-dog-classifier/
+Live demo: https://majorsandeep11.github.io/Classification_Model/Cat_Dog_Classifier/
 
 About the Project
 
