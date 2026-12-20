@@ -1,1 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Cat vs Dog Classifier</title>
+</head>
+<body>
+  <h1>Cat vs Dog Classifier</h1>
+  <input type="file" id="upload" accept="image/*">
+  <br><br>
+  <img id="preview" width="300" style="display:none">
+  <div id="result"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+  <script>
+    let model;
+
+    async function init() {
+      model = await tmImage.load("model/model.json", "model/metadata.json");
+    }
+    init();
+
+    document.getElementById("upload").addEventListener("change", (e) => {
+      const img = document.getElementById("preview");
+      img.src = URL.createObjectURL(e.target.files[0]);
+      img.style.display = "block";
+      img.onload = predict;
+    });
+
+   async function predict() {
+  const img = document.getElementById("preview");
+  const prediction = await model.predict(img);
+
+  let best = prediction[0];
+  prediction.forEach(p => {
+    if (p.probability > best.probability) best = p;
+  });
+
+  let output = `<h2>Result: ${best.className} (${(best.probability * 100).toFixed(1)}%)</h2>`;
+  prediction.forEach(p => {
+    output += `${p.className}: ${(p.probability * 100).toFixed(1)}%<br>`;
+  });
+  document.getElementById("result").innerHTML = output;
+}
+  </script>
+</body>
+</html>
